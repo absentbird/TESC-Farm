@@ -14,7 +14,7 @@
           >
             <img
               class="rounded-2xl"
-              src="/hoverfly.jpg"
+              src="/favicon-96x96.png"
               alt="Hoverfly landing on a flower"
             />
           </div>
