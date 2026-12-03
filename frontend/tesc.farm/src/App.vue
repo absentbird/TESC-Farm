@@ -12,7 +12,11 @@
           <div
             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-leaf-700/50 border border-leaf-600 flex items-center justify-center text-terracotta-500 shrink-0 shadow-inner"
           >
-            <i class="fa-solid fa-seedling text-3xl sm:text-4xl"></i>
+            <img
+              class="rounded-2xl"
+              src="/hoverfly.jpg"
+              alt="Hoverfly landing on a flower"
+            />
           </div>
           <div>
             <span
