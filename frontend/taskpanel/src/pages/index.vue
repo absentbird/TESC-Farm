@@ -57,6 +57,7 @@ const getTasks = async () => {
 const updateWorking = async () => {
   const jsondata: Array<Punch> = Array.from(await apicall("/hours/working"));
   const workingData: { number: number } = {};
+  const startData: { number: number } = {};
   taskData.value.forEach((task) => {
     workingData[task.ID] = 0;
   });
@@ -65,9 +66,11 @@ const updateWorking = async () => {
     if (punch.worker.barcode == hash.value) {
       selected.value = punch.task_id;
     }
+    startData[punch.task_id] = punch.start;
   });
   taskData.value.forEach((task) => {
     task.working = workingData[task.ID];
+    task.start = startData[task.ID];
     task.focus = task.ID == selected.value;
   });
 };

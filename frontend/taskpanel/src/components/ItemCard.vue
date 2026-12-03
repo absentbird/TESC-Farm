@@ -18,6 +18,7 @@
           </v-card-subtitle>
         </v-card-item>
         <v-card-text>
+          <p v-if="item.start">{{ timeworking }}</p>
           {{ item.description }}
         </v-card-text>
       </v-card>
@@ -40,7 +41,26 @@ const emit = defineEmits<{
 
 const item: Ref<Item> = ref(props.item);
 
+const timeworking = ref(0);
+
 watch(props, () => {
   item.value = props.item;
+});
+
+let timer: ReturnType<typeof setInterval> | null = null;
+
+onMounted(() => {
+  timer = setInterval(() => {
+    let start = new Date(props.item.start);
+    timeworking.value = new Date(Date.now() - start)
+      .toISOString()
+      .slice(11, 19);
+  }, 1000);
+});
+
+onUnmounted(() => {
+  if (timer) {
+    clearInterval(timer);
+  }
 });
 </script>

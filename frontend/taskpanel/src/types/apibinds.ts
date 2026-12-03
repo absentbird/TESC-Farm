@@ -7,6 +7,7 @@ export interface Item {
   name: string;
   description: string;
   working: number;
+  start: number;
   selected: boolean;
   focus: boolean;
   tags: Tag[];
